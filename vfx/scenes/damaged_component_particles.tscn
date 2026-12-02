@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bje6xmkj4q347"]
 
+[ext_resource type="Shader" uid="uid://dfx5de4l62e47" path="res://vfx/shaders/alpha_dissolve.gdshader" id="1_s6km8"]
+
 [sub_resource type="Curve" id="Curve_3k21q"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.49839228, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
@@ -22,29 +24,38 @@ scale_curve = SubResource("CurveTexture_s6km8")
 albedo_color = Color(1, 1, 0, 1)
 emission_enabled = true
 emission = Color(1, 1, 0, 1)
+emission_energy_multiplier = 3.0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_3k21q"]
 material = SubResource("StandardMaterial3D_3k21q")
 radius = 0.01
 height = 0.1
 
+[sub_resource type="Curve" id="Curve_ijb4x"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.35691315, 1), 0.0, 0.0, 0, 0, Vector2(0.5916398, 0.71428573), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_ijb4x"]
+curve = SubResource("Curve_ijb4x")
+
 [sub_resource type="Gradient" id="Gradient_3k21q"]
-offsets = PackedFloat32Array(0.1, 0.454545)
-colors = PackedColorArray(0.0110876, 0.0110876, 0.0110876, 1, 0.212305, 0.212305, 0.212305, 1)
+offsets = PackedFloat32Array(0, 0.454545)
+colors = PackedColorArray(0, 0, 0, 1, 0.09620469, 0.096204765, 0.096204735, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_s6km8"]
 gradient = SubResource("Gradient_3k21q")
 
-[sub_resource type="Curve" id="Curve_ijb4x"]
+[sub_resource type="Curve" id="Curve_w63ib"]
 _data = [Vector2(0.731884, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="CurveTexture" id="CurveTexture_w63ib"]
-curve = SubResource("Curve_ijb4x")
+curve = SubResource("Curve_w63ib")
 
 [sub_resource type="Curve" id="Curve_vsj2h"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.3118971, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.3118971, 1.0084033), 0.0, 0.0, 0, 0, Vector2(0.62379414, 3), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
 
 [sub_resource type="CurveTexture" id="CurveTexture_pn54j"]
 curve = SubResource("Curve_vsj2h")
@@ -58,12 +69,106 @@ damping_curve = SubResource("CurveTexture_w63ib")
 scale_min = 0.5
 scale_curve = SubResource("CurveTexture_pn54j")
 color_ramp = SubResource("GradientTexture1D_s6km8")
+alpha_curve = SubResource("CurveTexture_ijb4x")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ftijw"]
-vertex_color_use_as_albedo = true
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ftijw"]
+frequency = 0.0007
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_wpnx2"]
+noise = SubResource("FastNoiseLite_ftijw")
+seamless = true
+seamless_blend_skirt = 0.233
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vsj2h"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_w63ib"]
+noise = SubResource("FastNoiseLite_vsj2h")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3k21q"]
+render_priority = 0
+shader = ExtResource("1_s6km8")
+shader_parameter/noise = SubResource("NoiseTexture2D_w63ib")
+shader_parameter/displacement_noise = SubResource("NoiseTexture3D_wpnx2")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/displacement_strength = 1.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_g1svy"]
-material = SubResource("StandardMaterial3D_ftijw")
+material = SubResource("ShaderMaterial_3k21q")
+
+[sub_resource type="Curve" id="Curve_s6km8"]
+_data = [Vector2(0, 0.71428573), 0.0, 0.0, 0, 0, Vector2(1, 0.36974788), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_vsj2h"]
+curve = SubResource("Curve_s6km8")
+
+[sub_resource type="Gradient" id="Gradient_pn54j"]
+offsets = PackedFloat32Array(0, 0.20350876)
+colors = PackedColorArray(0.94739705, 0.6797177, 0.08129363, 1, 0.63735867, 0.20269775, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wpnx2"]
+gradient = SubResource("Gradient_pn54j")
+
+[sub_resource type="Curve" id="Curve_ftijw"]
+_data = [Vector2(0.731884, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_g1svy"]
+curve = SubResource("Curve_ftijw")
+
+[sub_resource type="Curve" id="Curve_1oqa7"]
+_limits = [0.0, 10.0, 0.0, 1.0]
+_data = [Vector2(0.5080386, 10), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="CurveTexture" id="CurveTexture_vo113"]
+curve = SubResource("Curve_1oqa7")
+
+[sub_resource type="Curve" id="Curve_66r1n"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.17684887, 1.0952382), 0.0, 0.0, 0, 0, Vector2(0.40836012, 3), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_2gs85"]
+curve = SubResource("Curve_66r1n")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2y21i"]
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 180.0
+initial_velocity_min = 0.19999999
+initial_velocity_max = 0.5
+gravity = Vector3(0, 2, 0)
+damping_curve = SubResource("CurveTexture_g1svy")
+scale_min = 0.29999998
+scale_max = 0.59999996
+scale_curve = SubResource("CurveTexture_2gs85")
+color_ramp = SubResource("GradientTexture1D_wpnx2")
+alpha_curve = SubResource("CurveTexture_vsj2h")
+emission_curve = SubResource("CurveTexture_vo113")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ijb4x"]
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_w63ib"]
+noise = SubResource("FastNoiseLite_ijb4x")
+seamless = true
+seamless_blend_skirt = 0.233
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pn54j"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wpnx2"]
+noise = SubResource("FastNoiseLite_pn54j")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ftijw"]
+render_priority = 0
+shader = ExtResource("1_s6km8")
+shader_parameter/noise = SubResource("NoiseTexture2D_wpnx2")
+shader_parameter/displacement_noise = SubResource("NoiseTexture3D_w63ib")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/displacement_strength = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_66r1n"]
+material = SubResource("ShaderMaterial_ftijw")
 
 [node name="DamagedComponentParticles" type="Node3D" unique_id=463695249]
 
@@ -72,7 +177,12 @@ process_material = SubResource("ParticleProcessMaterial_3k21q")
 draw_pass_1 = SubResource("CapsuleMesh_3k21q")
 
 [node name="Smoke" type="GPUParticles3D" parent="." unique_id=1316337924]
-amount = 30
+amount = 100
 lifetime = 4.0
 process_material = SubResource("ParticleProcessMaterial_wpnx2")
 draw_pass_1 = SubResource("SphereMesh_g1svy")
+
+[node name="Fire" type="GPUParticles3D" parent="." unique_id=1321908912]
+amount = 40
+process_material = SubResource("ParticleProcessMaterial_2y21i")
+draw_pass_1 = SubResource("SphereMesh_66r1n")

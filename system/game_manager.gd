@@ -6,3 +6,6 @@ extends Node
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_key_pressed(KEY_ESCAPE): get_tree().quit()
+
+func _process(delta: float) -> void:
+	print("fps: %.2f" % (1.0/delta))
