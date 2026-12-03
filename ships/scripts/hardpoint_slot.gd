@@ -71,11 +71,13 @@ func resolve(rand : RandomNumberGenerator, generator : ShipExteriorGenerator):
 		else:
 			weapon_data = symmetry_connection.weapon_data
 		
-		var weapon = weapon_data.prefab.instantiate()
-		hardpoint.get_child(0).add_child(weapon)
+		var weapon = load(weapon_data.prefab_path).instantiate()
 		weapon_platform.cannon = weapon
+		weapon_platform.cannon.weapon_data = weapon_data
 		weapon_platform.cannon.yaw_range = min(weapon_platform.cannon.yaw_range, yaw_range)
 		
+		hardpoint.get_child(0).add_child(weapon)
+	
 	elif hardpoint_data.type == HardpointData.HardpointType.CARGO:
 		generator.cargo_req -= hardpoint_data.size
 	

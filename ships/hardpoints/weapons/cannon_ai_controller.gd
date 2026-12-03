@@ -35,7 +35,7 @@ func tick():
 	
 	if active and target:
 		var pos = cannon.muzzle_point.global_position
-		var shell_speed := 100.0 # TODO: take from actual data object
+		var shell_speed := cannon.weapon_data.shell_speed
 		var drop_speed := 10.0
 		var parent_vel : Vector3 = cannon.airship.movement.linear_velocity if cannon.airship else Vector3.ZERO
 		var target_pos : Vector3 = subtarget.global_position if subtarget else target.global_position

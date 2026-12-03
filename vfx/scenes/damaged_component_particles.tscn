@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bje6xmkj4q347"]
 
 [ext_resource type="Shader" uid="uid://dfx5de4l62e47" path="res://vfx/shaders/alpha_dissolve.gdshader" id="1_s6km8"]
+[ext_resource type="AudioStream" uid="uid://ynjgxh2l1x54" path="res://audio/Fire.wav" id="2_ijb4x"]
 
 [sub_resource type="Curve" id="Curve_3k21q"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.49839228, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -186,3 +187,11 @@ draw_pass_1 = SubResource("SphereMesh_g1svy")
 amount = 40
 process_material = SubResource("ParticleProcessMaterial_2y21i")
 draw_pass_1 = SubResource("SphereMesh_66r1n")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=782597886]
+stream = ExtResource("2_ijb4x")
+unit_size = 50.0
+max_db = 6.0
+autoplay = true
+max_distance = 50.0
+bus = &"SFX"

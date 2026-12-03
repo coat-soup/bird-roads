@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://ce5f8uh1vxyq3" path="res://characters/character.tscn" id="15_ou1bv"]
 [ext_resource type="Script" uid="uid://bwec7p2bf3wse" path="res://characters/character_data.gd" id="16_hac2j"]
 [ext_resource type="PackedScene" uid="uid://bs7yuuavj0auu" path="res://ships/airship_tuga.tscn" id="17_uhcmw"]
+[ext_resource type="PackedScene" uid="uid://b0n4pb3klypd5" path="res://ships/hardpoints/weapons/autocannon.tscn" id="19_q0tv2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hhrd0"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -215,13 +216,13 @@ shape = SubResource("BoxShape3D_rf0tu")
 [node name="CollisionShape3D2" parent="Airship/Movement/hull_lancer/Interior/Ladder/Area" parent_id_path=PackedInt32Array(254215350, 242663195, 288771121, 1313439371) index="0" unique_id=2059811295]
 shape = SubResource("BoxShape3D_7tuc3")
 
-[node name="@Node3D@27305" parent="Airship/Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(254215350, 242663195, 288771121, 1093771356) index="1" unique_id=1847256221]
+[node name="@Node3D@139484" parent="Airship/Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(254215350, 242663195, 288771121, 1093771356) index="1" unique_id=1847256221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="@Node3D@27306" parent="Airship/Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(254215350, 242663195, 288771121, 1093771356) index="2" unique_id=1847256221]
+[node name="@Node3D@139485" parent="Airship/Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(254215350, 242663195, 288771121, 1093771356) index="2" unique_id=1847256221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
-[node name="@Node3D@27307" parent="Airship/Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(254215350, 242663195, 288771121, 1093771356) index="3" unique_id=1847256221]
+[node name="@Node3D@139486" parent="Airship/Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(254215350, 242663195, 288771121, 1093771356) index="3" unique_id=1847256221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 
 [node name="Controllable" parent="Airship/Movement/Helm" parent_id_path=PackedInt32Array(254215350, 1139777492) index="0" unique_id=1154739986]
@@ -237,13 +238,13 @@ shape = SubResource("BoxShape3D_mhk54")
 [node name="CollisionShape3D2" parent="Airship2/Movement/hull_lancer/Interior/Ladder/Area" parent_id_path=PackedInt32Array(1276957024, 242663195, 288771121, 1313439371) index="0" unique_id=2059811295]
 shape = SubResource("BoxShape3D_8leff")
 
-[node name="@Node3D@27309" parent="Airship2/Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(1276957024, 242663195, 288771121, 1093771356) index="1" unique_id=1847256221]
+[node name="@Node3D@139488" parent="Airship2/Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(1276957024, 242663195, 288771121, 1093771356) index="1" unique_id=1847256221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="@Node3D@27310" parent="Airship2/Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(1276957024, 242663195, 288771121, 1093771356) index="2" unique_id=1847256221]
+[node name="@Node3D@139489" parent="Airship2/Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(1276957024, 242663195, 288771121, 1093771356) index="2" unique_id=1847256221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
-[node name="@Node3D@27311" parent="Airship2/Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(1276957024, 242663195, 288771121, 1093771356) index="3" unique_id=1847256221]
+[node name="@Node3D@139490" parent="Airship2/Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(1276957024, 242663195, 288771121, 1093771356) index="3" unique_id=1847256221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 
 [node name="Controllable" parent="Airship2/Movement/Helm" parent_id_path=PackedInt32Array(1276957024, 1139777492) index="0" unique_id=1154739986]
@@ -266,13 +267,13 @@ shape = SubResource("BoxShape3D_uyr6x")
 [node name="CollisionShape3D2" parent="Airship3/Movement/hull_lancer/Interior/Ladder/Area" parent_id_path=PackedInt32Array(238483044, 242663195, 288771121, 1313439371) index="0" unique_id=2059811295]
 shape = SubResource("BoxShape3D_dv8yc")
 
-[node name="@Node3D@27313" parent="Airship3/Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(238483044, 242663195, 288771121, 1093771356) index="1" unique_id=1847256221]
+[node name="@Node3D@139492" parent="Airship3/Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(238483044, 242663195, 288771121, 1093771356) index="1" unique_id=1847256221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="@Node3D@27314" parent="Airship3/Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(238483044, 242663195, 288771121, 1093771356) index="2" unique_id=1847256221]
+[node name="@Node3D@139493" parent="Airship3/Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(238483044, 242663195, 288771121, 1093771356) index="2" unique_id=1847256221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
-[node name="@Node3D@27315" parent="Airship3/Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(238483044, 242663195, 288771121, 1093771356) index="3" unique_id=1847256221]
+[node name="@Node3D@139494" parent="Airship3/Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(238483044, 242663195, 288771121, 1093771356) index="3" unique_id=1847256221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 
 [node name="Controllable" parent="Airship3/Movement/Helm" parent_id_path=PackedInt32Array(238483044, 1139777492) index="0" unique_id=1154739986]
@@ -965,7 +966,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.377724, 0.06482975, 34.751
 transform = Transform3D(0.5589614, 0, 0.8291937, 0, 1, 0, -0.8291937, 0, 0.5589614, -47.95346, 0.065, 42)
 
 [node name="Camera3D" parent="cannon_basic_handheld2" index="4" unique_id=160089326]
-transform = Transform3D(-1.0000001, -3.7248897e-09, -8.940697e-08, -3.7248937e-09, 1, 2.980258e-08, 8.940697e-08, 2.9802578e-08, -1.0000001, 0, 1.7742426, -1.7037029)
+transform = Transform3D(-1.0000001, -3.724872e-09, -8.940697e-08, -3.7248742e-09, 1, 2.980258e-08, 8.940697e-08, 2.9802578e-08, -1.0000001, 0, 1.7742426, -1.7037029)
 
 [node name="AIController" parent="cannon_basic_handheld2" index="6" unique_id=1230178264 node_paths=PackedStringArray("target")]
 target = NodePath("../../Airship2/Movement")
@@ -4671,6 +4672,10 @@ connections = [NodePath("../@Node3D@37390"), NodePath("../@Node3D@37391"), NodeP
 [node name="Airship5" parent="." unique_id=1762408176 instance=ExtResource("17_uhcmw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91.20376, 7.970146, 9.389859)
 actor_data = SubResource("Resource_nygha")
+
+[node name="autocannon" parent="." unique_id=43403651 instance=ExtResource("19_q0tv2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.41392, 0.07096361, 33.649624)
+yaw_range = 180.0
 
 [editable path="Airship"]
 [editable path="Airship/Movement/hull_lancer"]

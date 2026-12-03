@@ -3,8 +3,10 @@ class_name CannonShell
 
 signal impacted
 
-@export var damage := 30
-@export var radius := 2 ## 0 for direct impact, >0 for explosion
+var damage := 30
+var radius := 2 ## 0 for direct impact, >0 for explosion
+
+var knockback : float = 10
 
 @export var speed := 100.0
 @export var drop_rate := 10.0
@@ -54,9 +56,9 @@ func _physics_process(delta: float) -> void:
 func handle_impact(hit_result = null):
 	AudioManager.spawn_sound_at_point(preload("uid://dagbcowiym36s"), global_position, null, 0.0, 400)
 	
-	var particles : Node3D = preload("res://vfx/scenes/explosion_particles.tscn").instantiate()
-	get_tree().root.add_child(particles)
-	particles.global_position = global_position
+	var impact_particles : Node3D = particles.instantiate()
+	get_tree().root.add_child(impact_particles)
+	impact_particles.global_position = global_position
 	
 	if radius <= 0 and hit_result:
 		var health : Health = hit_result.collider as Health
@@ -91,7 +93,7 @@ func handle_impact(hit_result = null):
 		while p != get_tree().root:
 			var airship_movement : AirshipMovementManager = p as AirshipMovementManager
 			if airship_movement:
-				airship_movement.apply_force(global_basis.z * 100/damage, global_position - airship_movement.global_position)
+				airship_movement.apply_force(global_basis.z * knockback, global_position - airship_movement.global_position)
 				break
 			p = p.get_parent()
 		

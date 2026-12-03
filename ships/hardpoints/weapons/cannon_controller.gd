@@ -15,5 +15,5 @@ func _input(event: InputEvent) -> void:
 		camera.rotation.z = 0
 		cannon.target_rotation = Vector2(-camera.rotation.x + PI/2 * 0, camera.rotation.y + PI)
 	
-	if Input.is_action_just_pressed("fire_1"): cannon.fire()
+	if (cannon.weapon_data.continuous_fire and Input.is_action_pressed("fire_1")) or Input.is_action_just_pressed("fire_1"): cannon.fire()
 	if Input.is_key_pressed(KEY_P): $"../AIController".active = !$"../AIController".active

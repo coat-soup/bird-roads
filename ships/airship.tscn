@@ -22,10 +22,10 @@ point_count = 2
 _data = [Vector2(0.5123967, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.49742264), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_mq1uw"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ub5ht"]
 size = Vector3(1, 4, 0.1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_5nyth"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ya4dh"]
 size = Vector3(1, 4, 1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_swygn"]
@@ -53,18 +53,18 @@ rotation_force_curve = SubResource("Curve_5nyth")
 [node name="hull_lancer" parent="Movement" unique_id=242663195 instance=ExtResource("1_swygn")]
 
 [node name="CollisionShape3D" parent="Movement/hull_lancer/Interior/Ladder/Collision" parent_id_path=PackedInt32Array(242663195, 288771121, 1806544709) index="0" unique_id=27728845]
-shape = SubResource("BoxShape3D_mq1uw")
+shape = SubResource("BoxShape3D_ub5ht")
 
 [node name="CollisionShape3D2" parent="Movement/hull_lancer/Interior/Ladder/Area" parent_id_path=PackedInt32Array(242663195, 288771121, 1313439371) index="0" unique_id=2059811295]
-shape = SubResource("BoxShape3D_5nyth")
+shape = SubResource("BoxShape3D_ya4dh")
 
-[node name="@Node3D@138855" parent="Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(242663195, 288771121, 1093771356) index="1" unique_id=1847256221]
+[node name="@Node3D@25347" parent="Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(242663195, 288771121, 1093771356) index="1" unique_id=1847256221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="@Node3D@138856" parent="Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(242663195, 288771121, 1093771356) index="2" unique_id=1847256221]
+[node name="@Node3D@25348" parent="Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(242663195, 288771121, 1093771356) index="2" unique_id=1847256221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 
-[node name="@Node3D@138857" parent="Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(242663195, 288771121, 1093771356) index="3" unique_id=1847256221]
+[node name="@Node3D@25349" parent="Movement/hull_lancer/Interior/Ladder/Segments" parent_id_path=PackedInt32Array(242663195, 288771121, 1093771356) index="3" unique_id=1847256221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 
 [node name="NavGraph" parent="Movement/hull_lancer" index="4" unique_id=275436886 node_paths=PackedStringArray("nodes")]

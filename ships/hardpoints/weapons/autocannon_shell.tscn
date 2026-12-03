@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://cj0n8qgcuhlm8"]
+
+[ext_resource type="Script" uid="uid://doyckji4q6huc" path="res://ships/hardpoints/weapons/cannon_shell.gd" id="1_ywncy"]
+[ext_resource type="PackedScene" uid="uid://bu4sr761ehdtd" path="res://vfx/scenes/small_explosion_particles.tscn" id="2_ggs5e"]
+[ext_resource type="PackedScene" uid="uid://cwulpm0i82q41" path="res://ships/hardpoints/weapon_data/shell.glb" id="2_voub2"]
+[ext_resource type="Shader" uid="uid://ojovyxd8g716" path="res://addons/GPUTrail-main/shaders/trail.gdshader" id="3_ggs5e"]
+[ext_resource type="Shader" uid="uid://t4lyoc7wjfy7" path="res://addons/GPUTrail-main/shaders/trail_draw_pass.gdshader" id="4_p0dwv"]
+[ext_resource type="Texture2D" uid="uid://waydps1haq40" path="res://vfx/textures/smoke_trail.png" id="5_pbs8q"]
+[ext_resource type="Script" uid="uid://bvk073vilonp5" path="res://addons/GPUTrail-main/GPUTrail3D.gd" id="6_wcbdb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nygha"]
+albedo_color = Color(1, 1, 0, 1)
+emission_enabled = true
+emission = Color(1, 1, 0, 1)
+emission_energy_multiplier = 16.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_msebi"]
+shader = ExtResource("3_ggs5e")
+
+[sub_resource type="Gradient" id="Gradient_otv0x"]
+offsets = PackedFloat32Array(0, 0.039513677, 0.45288754, 0.775076, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1.7489012, 0.8143145, 0, 1, 1.7539611, 0.7202342, 0, 1, 1.6052606, 0.3462952, 0.24755284, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wom6b"]
+gradient = SubResource("Gradient_otv0x")
+use_hdr = true
+
+[sub_resource type="Curve" id="Curve_d6y06"]
+_limits = [0.0, 0.3, 0.0, 1.0]
+bake_resolution = 16
+_data = [Vector2(0, 0.11357145), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_nihsb"]
+curve = SubResource("Curve_d6y06")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d6y06"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("4_p0dwv")
+shader_parameter/tex = ExtResource("5_pbs8q")
+shader_parameter/uv_offset = Vector2(0, 0)
+shader_parameter/color_ramp = SubResource("GradientTexture1D_wom6b")
+shader_parameter/curve = SubResource("CurveTexture_nihsb")
+shader_parameter/emmission_transform = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+shader_parameter/flags = 44
+
+[sub_resource type="QuadMesh" id="QuadMesh_nihsb"]
+material = SubResource("ShaderMaterial_d6y06")
+
+[node name="AutocannonShell" type="Node3D" unique_id=1590272973]
+script = ExtResource("1_ywncy")
+speed = 200.0
+particles = ExtResource("2_ggs5e")
+
+[node name="shell" parent="." unique_id=1329470181 instance=ExtResource("2_voub2")]
+transform = Transform3D(0.3, 0, 0, 0, -3.059797e-08, -0.3, 0, 0.7, -1.3113417e-08, 0, 0, 0)
+
+[node name="Cube" parent="shell" index="0" unique_id=473176411]
+surface_material_override/0 = SubResource("StandardMaterial3D_nygha")
+
+[node name="FireTrail" type="GPUParticles3D" parent="." unique_id=1932026111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.06543535)
+amount = 16
+lifetime = 16.0
+explosiveness = 1.0
+fixed_fps = 165
+process_material = SubResource("ShaderMaterial_msebi")
+draw_pass_1 = SubResource("QuadMesh_nihsb")
+script = ExtResource("6_wcbdb")
+length = 16
+length_seconds = 0.09696969696969697
+texture = ExtResource("5_pbs8q")
+color_ramp = SubResource("GradientTexture1D_wom6b")
+curve = SubResource("CurveTexture_nihsb")
+billboard = true
+_defaults_have_been_set = true
+metadata/_custom_type_script = "uid://bvk073vilonp5"
+
+[editable path="shell"]

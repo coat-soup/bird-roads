@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://bfg0xdkuvy3i2" path="res://ships/hulls/hull_tuga.tscn" id="4_noqqu"]
 [ext_resource type="Script" uid="uid://61wl05o4gntr" path="res://ships/scripts/airship_ai_controller.gd" id="5_4od2l"]
 [ext_resource type="Script" uid="uid://85bwq26quwdk" path="res://ships/scripts/ai_airship_waypoints.gd" id="6_ah8up"]
+[ext_resource type="Script" uid="uid://bwcnyxymcagof" path="res://ships/scripts/airship_audio_manager.gd" id="7_0t414"]
+[ext_resource type="AudioStream" uid="uid://cpbwqfdty3qe2" path="res://audio/PropelorWhir.wav" id="8_eei3s"]
 
 [sub_resource type="Curve" id="Curve_0s8cv"]
 _data = [Vector2(0, 0.10344815), 0.0, 0.6913994, 0, 0, Vector2(1, 1), 0.6236484, 0.0, 0, 0]
@@ -70,3 +72,14 @@ movement = NodePath("..")
 
 [node name="AIAirshipWaypoints" type="Node" parent="Movement/AIController" unique_id=1240303359]
 script = ExtResource("6_ah8up")
+
+[node name="AirshipAudioManager" type="Node3D" parent="Movement" unique_id=249636743]
+script = ExtResource("7_0t414")
+
+[node name="EngineSounds" type="AudioStreamPlayer3D" parent="Movement/AirshipAudioManager" unique_id=1492354818]
+stream = ExtResource("8_eei3s")
+volume_db = -80.0
+unit_size = 50.0
+max_db = 5.0
+max_distance = 500.0
+bus = &"SFX"

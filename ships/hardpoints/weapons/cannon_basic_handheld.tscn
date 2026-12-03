@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://cu56hygrcutnw" path="res://ships/hardpoints/weapons/cannon_basic_handheld.glb" id="1_hfnd5"]
 [ext_resource type="Script" uid="uid://1u6bkn1c1smx" path="res://ships/hardpoints/weapons/cannon_controller.gd" id="2_es551"]
 [ext_resource type="Script" uid="uid://caatudlr0bdf6" path="res://ships/scripts/cannon.gd" id="2_ldnv6"]
+[ext_resource type="Resource" uid="uid://buxyydyq3k2lh" path="res://ships/hardpoints/weapon_data/weapon_medium_cannon.tres" id="3_rh64w"]
+[ext_resource type="PackedScene" uid="uid://fsrynxk0xgbc" path="res://ships/hardpoints/weapons/cannon_shell.tscn" id="4_1hnau"]
 [ext_resource type="Script" uid="uid://btcfa5xfartvr" path="res://ships/hardpoints/weapons/cannon_ai_controller.gd" id="4_hqq00"]
 [ext_resource type="Script" uid="uid://cclpevaoshj61" path="res://characters/crew_station.gd" id="5_h1g12"]
 
@@ -11,13 +13,14 @@ size = Vector3(2, 2, 2)
 
 [node name="cannon_basic_handheld" unique_id=942342330 node_paths=PackedStringArray("yaw_obj", "pitch_obj", "muzzle_point", "ai_controller") instance=ExtResource("1_hfnd5")]
 script = ExtResource("2_ldnv6")
-fire_rate = 1.0
+weapon_data = ExtResource("3_rh64w")
 yaw_obj = NodePath("Yaw")
 pitch_obj = NodePath("Yaw/Pitch")
 muzzle_point = NodePath("Yaw/Pitch/MuzzlePoint")
 pitch_min = -40.0
 yaw_range = 180.0
 ai_controller = NodePath("AIController")
+shell_prefab = ExtResource("4_1hnau")
 
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="Yaw/Pitch" parent_id_path=PackedInt32Array(90843999) index="0" unique_id=1982730829]
 transform = Transform3D(8.526513e-14, 1.0000001, 4.3772857e-08, 6.140962e-11, 4.3772836e-08, -1.0000007, -0.99999976, 6.3948846e-14, -6.151687e-11, 0, 0.8493778, -1.6308335)

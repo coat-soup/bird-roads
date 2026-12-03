@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ShipWeaponData" format=3 uid="uid://sjr2qosyvgbj"]
+
+[ext_resource type="Script" uid="uid://b2mi8tka0ae7o" path="res://ships/scripts/ship_weapon_data.gd" id="1_b0ng3"]
+
+[resource]
+script = ExtResource("1_b0ng3")
+name = "Medium Autocannon"
+prefab_path = "res://ships/hardpoints/weapons/autocannon.tscn"
+type = 1
+size = 1
+damage = 3
+damage_radius = 0.5
+fire_rate = 10.0
+shell_speed = 200.0
+knockback = 2.0
+continuous_fire = true
+metadata/_custom_type_script = "uid://b2mi8tka0ae7o"

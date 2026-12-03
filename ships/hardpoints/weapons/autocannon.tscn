@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://b0n4pb3klypd5"]
+
+[ext_resource type="PackedScene" uid="uid://dvnnvhjhqgmc5" path="res://ships/hardpoints/weapons/autocannon.glb" id="1_7ki0o"]
+[ext_resource type="Script" uid="uid://1u6bkn1c1smx" path="res://ships/hardpoints/weapons/cannon_controller.gd" id="2_7fs72"]
+[ext_resource type="Script" uid="uid://caatudlr0bdf6" path="res://ships/scripts/cannon.gd" id="2_48jxe"]
+[ext_resource type="Resource" uid="uid://sjr2qosyvgbj" path="res://ships/hardpoints/weapon_data/weapon_medium_autocannon.tres" id="3_0qlis"]
+[ext_resource type="Script" uid="uid://btcfa5xfartvr" path="res://ships/hardpoints/weapons/cannon_ai_controller.gd" id="3_48jxe"]
+[ext_resource type="Script" uid="uid://cclpevaoshj61" path="res://characters/crew_station.gd" id="4_0qlis"]
+[ext_resource type="PackedScene" uid="uid://cj0n8qgcuhlm8" path="res://ships/hardpoints/weapons/autocannon_shell.tscn" id="4_bal0e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bal0e"]
+size = Vector3(2, 2, 2)
+
+[node name="autocannon" unique_id=43403651 node_paths=PackedStringArray("yaw_obj", "pitch_obj", "muzzle_point", "ai_controller") instance=ExtResource("1_7ki0o")]
+script = ExtResource("2_48jxe")
+weapon_data = ExtResource("3_0qlis")
+yaw_obj = NodePath("Yaw")
+pitch_obj = NodePath("Yaw/Pitch")
+muzzle_point = NodePath("Yaw/Pitch/MuzzlePoint")
+ai_controller = NodePath("AIController")
+shell_prefab = ExtResource("4_bal0e")
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="Yaw/Pitch" parent_id_path=PackedInt32Array(1252261648) index="21" unique_id=397216148]
+transform = Transform3D(8.526513e-14, 1.0000001, 4.3772857e-08, 6.140962e-11, 4.3772836e-08, -1.0000007, -0.99999976, 5.684342e-14, -6.151687e-11, -1.1519379e-06, 0.84937775, -1.6150761)
+remote_path = NodePath("../../../Camera3D")
+update_rotation = false
+update_scale = false
+
+[node name="MuzzlePoint" type="Marker3D" parent="Yaw/Pitch" parent_id_path=PackedInt32Array(1252261648) index="22" unique_id=308268364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8717672e-06, 0.0623852, 3.6831942)
+
+[node name="Camera3D" type="Camera3D" parent="." index="4" unique_id=700404842]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.1519379e-06, 2.032567, -1.6150761)
+
+[node name="Controllable" type="StaticBody3D" parent="." index="5" unique_id=135724214 node_paths=PackedStringArray("cannon", "camera")]
+transform = Transform3D(1, -1.03181016e-07, 4.5101853e-15, 0, -4.371139e-08, -1, 1.03181016e-07, 1, -4.371139e-08, 0, 0.90488964, 0)
+script = ExtResource("2_7fs72")
+cannon = NodePath("..")
+camera = NodePath("../Camera3D")
+prompt_text = "Controll Cannon"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Controllable" index="0" unique_id=772295405]
+shape = SubResource("BoxShape3D_bal0e")
+
+[node name="AIController" type="Node" parent="." index="6" unique_id=2017630853]
+script = ExtResource("3_48jxe")
+
+[node name="CrewStation" type="Node3D" parent="." index="7" unique_id=1060405199 node_paths=PackedStringArray("controllable", "ai_controller")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45213336, -2.1686196)
+script = ExtResource("4_0qlis")
+controllable = NodePath("../Controllable")
+ai_controller = NodePath("../AIController")
+metadata/_custom_type_script = "uid://cclpevaoshj61"

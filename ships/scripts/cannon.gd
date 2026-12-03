@@ -1,8 +1,8 @@
 class_name Cannon
 extends Node3D
 
-@export var turn_speed : float = 4
-@export var fire_rate : float = 3
+@export var weapon_data : ShipWeaponData
+
 var time_to_fire : float = 0.0
 
 @export var yaw_obj : Node3D
@@ -24,6 +24,8 @@ var ray_self_exclude_list : Array[RID]
 
 var auto_fire : bool = false
 
+@export var shell_prefab : PackedScene
+
 
 func _ready() -> void:
 	target_rotation = Vector2(pitch_obj.rotation.x, yaw_obj.rotation.x)
@@ -41,26 +43,32 @@ func _ready() -> void:
 func fire():
 	if time_to_fire > 0: return
 	
-	time_to_fire = 1.0/fire_rate
+	time_to_fire = 1.0/weapon_data.fire_rate
 	
 	AudioManager.spawn_sound_at_point(preload("uid://bvestui7wyr58"), muzzle_point.global_position, null, 0, 250)
 	
-	var shell : CannonShell = preload("res://ships/hardpoints/weapons/cannon_shell.tscn").instantiate()
+	var shell : CannonShell = shell_prefab.instantiate()
 	get_tree().root.add_child(shell)
+	shell.speed = weapon_data.shell_speed
+	shell.damage = weapon_data.damage
+	shell.radius = weapon_data.damage_radius
+	shell.knockback = weapon_data.knockback
 	shell.global_position = muzzle_point.global_position
 	shell.global_rotation = muzzle_point.global_rotation
 	if airship:
 		shell.parent_velocity = airship.movement.linear_velocity
-		airship.movement.apply_force(-muzzle_point.global_basis.z * shell.damage/20, global_position - airship.movement.global_position)
+		airship.movement.apply_force(-muzzle_point.global_basis.z * shell.damage/50, global_position - airship.movement.global_position)
 	shell._ready()
 
 
 func _process(delta: float) -> void:
+	if not weapon_data: return
+	
 	if time_to_fire > 0: time_to_fire -= delta
 	elif auto_fire: fire()
 	
-	yaw_obj.rotation.y += clamp(wrapf(target_rotation.y - yaw_obj.rotation.y, -PI, PI) * 10, -1, 1) * delta * turn_speed
+	yaw_obj.rotation.y += clamp(wrapf(target_rotation.y - yaw_obj.rotation.y, -PI, PI) * 10, -1, 1) * delta * weapon_data.turn_speed
 	yaw_obj.rotation.y = clamp(yaw_obj.rotation.y, deg_to_rad(-yaw_range), deg_to_rad(yaw_range))
 	
-	pitch_obj.rotation.x += clamp(wrapf(target_rotation.x - pitch_obj.rotation.x, -PI, PI) * 10, -1, 1) * delta * turn_speed
+	pitch_obj.rotation.x += clamp(wrapf(target_rotation.x - pitch_obj.rotation.x, -PI, PI) * 10, -1, 1) * delta * weapon_data.turn_speed
 	pitch_obj.rotation.x = clamp(pitch_obj.rotation.x, deg_to_rad(pitch_min), deg_to_rad(pitch_max))

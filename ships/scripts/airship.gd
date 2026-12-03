@@ -43,6 +43,9 @@ func _ready() -> void:
 	if nav_graph:
 		await get_tree().create_timer(0.5).timeout
 		nav_graph.generate()
+	
+	calculate_thrust_ratio()
+	calculate_turn_ratio()
 
 
 func calculate_thrust_ratio() -> float:

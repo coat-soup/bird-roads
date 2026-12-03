@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://doyckji4q6huc" path="res://ships/hardpoints/weapons/cannon_shell.gd" id="1_h5ith"]
 [ext_resource type="PackedScene" uid="uid://cwulpm0i82q41" path="res://ships/hardpoints/weapon_data/shell.glb" id="1_oxoxs"]
+[ext_resource type="PackedScene" uid="uid://bfmg7wnuki035" path="res://vfx/scenes/explosion_particles.tscn" id="2_06167"]
 [ext_resource type="Shader" uid="uid://ojovyxd8g716" path="res://addons/GPUTrail-main/shaders/trail.gdshader" id="3_f86au"]
 [ext_resource type="Shader" uid="uid://t4lyoc7wjfy7" path="res://addons/GPUTrail-main/shaders/trail_draw_pass.gdshader" id="4_msebi"]
 [ext_resource type="Script" uid="uid://bvk073vilonp5" path="res://addons/GPUTrail-main/GPUTrail3D.gd" id="5_06167"]
@@ -23,29 +24,6 @@ colors = PackedColorArray(1, 1, 1, 1, 1.7489012, 0.8143145, 0, 1, 1.7539611, 0.7
 gradient = SubResource("Gradient_otv0x")
 use_hdr = true
 
-[sub_resource type="Curve" id="Curve_7c23t"]
-_limits = [0.0, 0.3, 0.0, 1.0]
-bake_resolution = 16
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.49577466, 0.14571431), 0.0, 0.0, 0, 0, Vector2(0.6112676, 0.08571431), 0.0, 0.0, 0, 0, Vector2(0.71549296, 0.15642859), 0.0, 0.0, 0, 0, Vector2(0.81408453, 0.060000002), 0.0, 0.0, 0, 0, Vector2(0.91830987, 0.12214288), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 7
-
-[sub_resource type="CurveTexture" id="CurveTexture_otv0x"]
-curve = SubResource("Curve_7c23t")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_d6y06"]
-resource_local_to_scene = true
-render_priority = 0
-shader = ExtResource("4_msebi")
-shader_parameter/tex = ExtResource("5_msebi")
-shader_parameter/uv_offset = Vector2(0, 0)
-shader_parameter/color_ramp = SubResource("GradientTexture1D_wom6b")
-shader_parameter/curve = SubResource("CurveTexture_otv0x")
-shader_parameter/emmission_transform = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
-shader_parameter/flags = 44
-
-[sub_resource type="QuadMesh" id="QuadMesh_nihsb"]
-material = SubResource("ShaderMaterial_d6y06")
-
 [sub_resource type="Curve" id="Curve_d6y06"]
 _limits = [0.0, 0.3, 0.0, 1.0]
 bake_resolution = 16
@@ -54,6 +32,20 @@ point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_nihsb"]
 curve = SubResource("Curve_d6y06")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d6y06"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("4_msebi")
+shader_parameter/tex = ExtResource("5_msebi")
+shader_parameter/uv_offset = Vector2(0, 0)
+shader_parameter/color_ramp = SubResource("GradientTexture1D_wom6b")
+shader_parameter/curve = SubResource("CurveTexture_nihsb")
+shader_parameter/emmission_transform = Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+shader_parameter/flags = 44
+
+[sub_resource type="QuadMesh" id="QuadMesh_nihsb"]
+material = SubResource("ShaderMaterial_d6y06")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_06167"]
 shader = ExtResource("3_f86au")
@@ -90,6 +82,7 @@ material = SubResource("ShaderMaterial_nihsb")
 
 [node name="CannonShell" type="Node3D" unique_id=1590272973]
 script = ExtResource("1_h5ith")
+particles = ExtResource("2_06167")
 
 [node name="shell" parent="." unique_id=1329470181 instance=ExtResource("1_oxoxs")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
